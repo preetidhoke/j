@@ -1,0 +1,206 @@
+
+import java.util.*;
+
+class ArrayListDemo {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Integer> list = new ArrayList<Integer>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+        list.add(50);
+
+        System.out.println("Original List: " + list);
+
+        System.out.print("Enter element to remove: ");
+        int n = sc.nextInt();
+
+        list.remove(Integer.valueOf(n));
+
+        System.out.println("Updated List: " + list);
+    }
+}
+
+import java.util.*;
+
+class RemoveDuplicate {
+    public static void main(String args[]) {
+
+        ArrayList<Integer> list = new ArrayList<Integer>();
+
+        list.add(10);
+        list.add(20);
+        list.add(10);
+        list.add(30);
+        list.add(20);
+
+        System.out.println("Original List: " + list);
+
+        HashSet<Integer> set = new HashSet<Integer>(list);
+
+        System.out.println("After Removing Duplicates: " + set);
+    }
+}
+
+import java.util.*;
+
+class HashSetDemo {
+    public static void main(String args[]) {
+
+        HashSet<String> students = new HashSet<String>();
+
+        students.add("Aarav");
+        students.add("Sneha");
+        students.add("Rahul");
+        students.add("Priya");
+
+        System.out.println("Student Names: " + students);
+
+        students.remove("Rahul");
+
+        System.out.println("After Removal: " + students);
+    }
+}
+
+import java.util.*;
+
+class SearchHashSet {
+    public static void main(String args[]) {
+
+        HashSet<String> students = new HashSet<String>();
+
+        students.add("Aarav");
+        students.add("Sneha");
+        students.add("Rahul");
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter student name to search: ");
+        String name = sc.nextLine();
+
+        if (students.contains(name)) {
+            System.out.println("Student Found");
+        } else {
+            System.out.println("Student Not Found");
+        }
+    }
+}
+
+import java.util.*;
+
+class TreeSetDemo {
+    public static void main(String args[]) {
+
+        TreeSet<Integer> numbers = new TreeSet<Integer>();
+
+        numbers.add(50);
+        numbers.add(10);
+        numbers.add(40);
+        numbers.add(20);
+        numbers.add(30);
+
+        System.out.println("Sorted Elements: " + numbers);
+    }
+}
+
+import java.util.*;
+
+class TreeSetRemove {
+    public static void main(String args[]) {
+
+        TreeSet<Integer> numbers = new TreeSet<Integer>();
+
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.add(40);
+        numbers.add(50);
+
+        System.out.println("Original Set: " + numbers);
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter element to remove: ");
+        int n = sc.nextInt();
+
+        numbers.remove(n);
+
+        System.out.println("Updated Set: " + numbers);
+    }
+}
+
+import java.util.*;
+
+class HashMapDemo {
+    public static void main(String args[]) {
+
+        HashMap<Integer, String> students = new HashMap<Integer, String>();
+
+        students.put(101, "Aarav");
+        students.put(102, "Sneha");
+        students.put(103, "Rahul");
+
+        System.out.println("Student Records:");
+
+        for (Integer key : students.keySet()) {
+            System.out.println(key + " : " + students.get(key));
+        }
+    }
+}
+
+import java.util.*;
+
+class EmployeeHashMap {
+    public static void main(String args[]) {
+
+        HashMap<Integer, String> employee = new HashMap<Integer, String>();
+
+        employee.put(1, "Amit");
+        employee.put(2, "Neha");
+        employee.put(3, "Rohan");
+
+        System.out.println("Employee Records:");
+
+        for (Map.Entry<Integer, String> e : employee.entrySet()) {
+            System.out.println("ID: " + e.getKey());
+            System.out.println("Name: " + e.getValue());
+        }
+    }
+}
+
+import java.util.*;
+
+class LinkedListDemo {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        LinkedList<Integer> list = new LinkedList<Integer>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter elements:");
+
+        for (int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+
+        System.out.println("Original List: " + list);
+
+        System.out.print("Enter first element: ");
+        int first = sc.nextInt();
+
+        System.out.print("Enter last element: ");
+        int last = sc.nextInt();
+
+        list.addFirst(first);
+        list.addLast(last);
+
+        System.out.println("Updated List: " + list);
+    }
+}
