@@ -1,0 +1,343 @@
+Insert a record and display all records
+import java.sql.*;
+import java.util.Scanner;
+
+class StudentJDBC {
+
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Database connection
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // Accept student details
+            System.out.println("Enter Student ID:");
+            int id = sc.nextInt();
+
+            sc.nextLine();
+
+            System.out.println("Enter Student Name:");
+            String name = sc.nextLine();
+
+            System.out.println("Enter Student Age:");
+            int age = sc.nextInt();
+
+            // Insert record
+            String sql = "INSERT INTO Students VALUES (?, ?, ?)";
+
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setInt(3, age);
+
+            ps.executeUpdate();
+
+            System.out.println("Record Inserted Successfully!");
+
+            // Display all records
+            Statement st = con.createStatement();
+
+            ResultSet rs = st.executeQuery(
+                "SELECT * FROM Students"
+            );
+
+            System.out.println("ID\tName\tAge");
+
+            while (rs.next()) {
+
+                System.out.println(
+                    rs.getInt("id") + "\t" +
+                    rs.getString("name") + "\t" +
+                    rs.getInt("age")
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+import java.sql.*;
+import java.util.Scanner;
+
+class DeleteStudent {
+
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Load Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // Accept Student ID
+            System.out.println("Enter Student ID to delete:");
+            int id = sc.nextInt();
+
+            // Delete Record
+            String sql = "DELETE FROM Students WHERE id = ?";
+
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, id);
+
+            int rows = ps.executeUpdate();
+
+            if (rows > 0) {
+                System.out.println("Record Deleted Successfully!");
+            } else {
+                System.out.println("Student Not Found!");
+            }
+
+            // Display Remaining Records
+            Statement st = con.createStatement();
+
+            ResultSet rs = st.executeQuery(
+                "SELECT * FROM Students"
+            );
+
+            System.out.println("ID\tName\tAge");
+
+            while (rs.next()) {
+
+                System.out.println(
+                    rs.getInt("id") + "\t" +
+                    rs.getString("name") + "\t" +
+                    rs.getInt("age")
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
+import java.sql.*;
+import java.util.Scanner;
+
+class SearchStudent {
+
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Load Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // Accept Student ID
+            System.out.println("Enter Student ID:");
+            int id = sc.nextInt();
+
+            // Search Record
+            String sql = "SELECT * FROM Students WHERE id = ?";
+
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, id);
+
+            ResultSet rs = ps.executeQuery();
+
+            // Display Student Details
+            if (rs.next()) {
+
+                System.out.println("Student Found!");
+
+                System.out.println("ID: " + rs.getInt("id"));
+                System.out.println("Name: " + rs.getString("name"));
+                System.out.println("Age: " + rs.getInt("age"));
+
+            } else {
+
+                System.out.println("Student Not Found!");
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+import java.sql.*;
+import java.util.Scanner;
+
+class InsertStudent {
+
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Load Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // Accept Student Details
+            System.out.println("Enter Student ID:");
+            int id = sc.nextInt();
+
+            sc.nextLine();
+
+            System.out.println("Enter Student Name:");
+            String name = sc.nextLine();
+
+            System.out.println("Enter Student Age:");
+            int age = sc.nextInt();
+
+            // Insert Record
+            String sql = "INSERT INTO Students VALUES (?, ?, ?)";
+
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setInt(3, age);
+
+            ps.executeUpdate();
+
+            System.out.println("Student Inserted Successfully!");
+
+            // Display All Records
+            Statement st = con.createStatement();
+
+            ResultSet rs = st.executeQuery(
+                "SELECT * FROM Students"
+            );
+
+            System.out.println("ID\tName\tAge");
+
+            while (rs.next()) {
+
+                System.out.println(
+                    rs.getInt("id") + "\t" +
+                    rs.getString("name") + "\t" +
+                    rs.getInt("age")
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+import java.sql.*;
+
+class DisplayStudents {
+
+    public static void main(String args[]) {
+
+        try {
+            // Load Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // SQL Query
+            String sql = "SELECT * FROM Students WHERE age > 20";
+
+            Statement st = con.createStatement();
+
+            // Execute Query
+            ResultSet rs = st.executeQuery(sql);
+
+            // Display Records
+            System.out.println("ID\tName\tAge");
+
+            while (rs.next()) {
+
+                System.out.println(
+                    rs.getInt("id") + "\t" +
+                    rs.getString("name") + "\t" +
+                    rs.getInt("age")
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+import java.sql.*;
+
+class CountStudents {
+
+    public static void main(String args[]) {
+
+        try {
+            // Load Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/book_recommendation",
+                "postgres",
+                "your_password"
+            );
+
+            // SQL Query
+            String sql = "SELECT COUNT(*) FROM Students";
+
+            Statement st = con.createStatement();
+
+            // Execute Query
+            ResultSet rs = st.executeQuery(sql);
+
+            // Display Count
+            if (rs.next()) {
+                System.out.println(
+                    "Total Students: " + rs.getInt(1)
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+       
