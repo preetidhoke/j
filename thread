@@ -1,0 +1,107 @@
+
+class ThreadDemo {
+    public static void main(String args[]) {
+
+        Thread t = Thread.currentThread();
+
+        t.setName("MyThread");
+
+        System.out.println("Thread Name: " + t.getName());
+        System.out.println("Thread ID: " + t.getId());
+        System.out.println("Thread Priority: " + t.getPriority());
+        System.out.println("Thread State: " + t.getState());
+    }
+}
+
+class CollegeThread extends Thread {
+
+    String message;
+
+    CollegeThread(String msg) {
+        message = msg;
+    }
+
+    public void run() {
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(message);
+        }
+    }
+
+    public static void main(String args[]) {
+
+        CollegeThread t1 = new CollegeThread("FYBCA");
+        CollegeThread t2 = new CollegeThread("SYBCA");
+        CollegeThread t3 = new CollegeThread("TYBCA");
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+class MyThread extends Thread {
+
+    String message;
+    int count;
+
+    MyThread(String msg, int n) {
+        message = msg;
+        count = n;
+    }
+
+    public void run() {
+
+        for (int i = 1; i <= count; i++) {
+            System.out.println(message);
+        }
+    }
+
+    public static void main(String args[]) {
+
+        MyThread t1 = new MyThread("Hello", 5);
+        MyThread t2 = new MyThread("Welcome", 50);
+
+        t1.start();
+        t2.start();
+    }
+}
+
+<%@ page language="java" contentType="text/html" %>
+
+<html>
+<body>
+
+<h2>Display Numbers Using Loop</h2>
+
+<form method="post">
+    Enter Starting Number:
+    <input type="number" name="x" required>
+    <br><br>
+
+    Enter Ending Number:
+    <input type="number" name="y" required>
+    <br><br>
+
+    <input type="submit" value="Display">
+</form>
+
+<%
+String a = request.getParameter("x");
+String b = request.getParameter("y");
+
+if(a != null && b != null) {
+
+    int x = Integer.parseInt(a);
+    int y = Integer.parseInt(b);
+
+    out.println("<h3>Numbers are:</h3>");
+
+    for(int i = x; i <= y; i++) {
+        out.println(i + "<br>");
+    }
+}
+%>
+
+</body>
+</html>
