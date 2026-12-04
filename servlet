@@ -1,0 +1,266 @@
+1. Servlet to accept a number and display its multiplication table
+<html>
+<body>
+<h2>Multiplication Table</h2>
+
+<form action="table" method="get">
+    Enter Number:
+    <input type="number" name="num">
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class TableServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request,
+                      HttpServletResponse response)
+                      throws IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        int n = Integer.parseInt(request.getParameter("num"));
+
+        out.println("<h2>Multiplication Table</h2>");
+
+        for(int i = 1; i <= 10; i++) {
+            out.println(n + " x " + i + " = " + (n*i) + "<br>");
+        }
+    }
+}
+<servlet>
+    <servlet-name>Table</servlet-name>
+    <servlet-class>TableServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Table</servlet-name>
+    <url-pattern>/table</url-pattern>
+</servlet-mapping>
+2. Servlet to accept student details and display them in an HTML table<html>
+<body>
+
+<h2>Student Details</h2>
+
+<form action="student" method="get">
+
+Roll Number:
+<input type="text" name="roll"><br><br>
+
+Name:
+<input type="text" name="name"><br><br>
+
+Course:
+<input type="text" name="course"><br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class StudentServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request,
+                      HttpServletResponse response)
+                      throws IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String roll = request.getParameter("roll");
+        String name = request.getParameter("name");
+        String course = request.getParameter("course");
+
+        out.println("<h2>Student Details</h2>");
+
+        out.println("<table border='1'>");
+
+        out.println("<tr><th>Roll No</th><th>Name</th><th>Course</th></tr>");
+
+        out.println("<tr><td>" + roll + "</td><td>" + name +
+                    "</td><td>" + course + "</td></tr>");
+
+        out.println("</table>");
+    }
+}<servlet>
+    <servlet-name>Student</servlet-name>
+    <servlet-class>StudentServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Student</servlet-name>
+    <url-pattern>/student</url-pattern>
+</servlet-mapping>
+3. Servlet to accept a name and display welcome message with current date and time
+<html>
+<body>
+
+<h2>Enter Your Name</h2>
+
+<form action="welcome" method="get">
+
+Name:
+<input type="text" name="username">
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
+import java.io.*;
+import java.util.Date;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class WelcomeServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request,
+                      HttpServletResponse response)
+                      throws IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("username");
+
+        Date d = new Date();
+
+        out.println("<h2>Welcome " + name + "</h2>");
+
+        out.println("<h3>Current Date and Time: " + d + "</h3>");
+    }
+}
+<servlet>
+    <servlet-name>Welcome</servlet-name>
+    <servlet-class>WelcomeServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Welcome</servlet-name>
+    <url-pattern>/welcome</url-pattern>
+</servlet-mapping>
+4. Servlet to set a cookie containing the user's name
+<html>
+<body>
+
+<h2>Enter Your Name</h2>
+
+<form action="cookie" method="get">
+
+Name:
+<input type="text" name="username">
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class ReadCookieServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request,
+                      HttpServletResponse response)
+                      throws IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        Cookie cookies[] = request.getCookies();
+
+        if(cookies != null) {
+
+            for(Cookie c : cookies) {
+
+                if(c.getName().equals("username")) {
+
+                    out.println("<h2>Welcome " +
+                                c.getValue() + "</h2>");
+                }
+            }
+        }
+    }
+}
+<servlet>
+    <servlet-name>Cookie</servlet-name>
+    <servlet-class>CookieServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Cookie</servlet-name>
+    <url-pattern>/cookie</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>ReadCookie</servlet-name>
+    <servlet-class>ReadCookieServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ReadCookie</servlet-name>
+    <url-pattern>/readcookie</url-pattern>
+</servlet-mapping>
+
+5. Servlet using POST method to accept a name
+<html>
+<body>
+
+<h2>Enter Your Name</h2>
+
+<form action="post" method="post">
+
+Name:
+<input type="text" name="username">
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class PostServlet extends HttpServlet {
+
+    public void doPost(HttpServletRequest request,
+                       HttpServletResponse response)
+                       throws IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("username");
+
+        out.println("<h2>Welcome " + name + "</h2>");
+    }
+}
+<servlet>
+    <servlet-name>Post</servlet-name>
+    <servlet-class>PostServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Post</servlet-name>
+    <url-pattern>/post</url-pattern>
+</servlet-mapping>
+
